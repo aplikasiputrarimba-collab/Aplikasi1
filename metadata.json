@@ -1,0 +1,6 @@
+{
+  "name": "GENERASI PUTRA RIMBA",
+  "description": "Sistem Informasi dan Manajemen Karang Taruna Tingkat Dusun GENERASI PUTRA RIMBA",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

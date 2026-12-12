@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061326;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #132E54;
+  --color-navy-700: #1C4273;
+  --color-navy-600: #2A5894;
+
+  --color-gold-600: #96701D;
+  --color-gold-500: #C89B3C;
+  --color-gold-400: #E3B857;
+  --color-gold-100: #FBF5E4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    background-color: #EEF2F7;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   Sistem Estetika & Kedalaman 3D Taktil (Tanpa Mengubah Ukuran Elemen)
+   ============================================================================ */
+@layer components {
+  .surface-canvas {
+    background-color: #EEF2F7;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(200, 155, 60, 0.06) 0%, transparent 38%),
+      radial-gradient(circle at 88% 14%, rgba(22, 91, 63, 0.05) 0%, transparent 36%),
+      linear-gradient(180deg, #F4F7FB 0%, #E8EEF6 100%);
+  }
+
+  /* Kartu 3D Terangkat dengan Bevel Atas & Bayangan Berlapis */
+  .card-3d {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+    border: 1px solid rgba(190, 203, 222, 0.85);
+    border-bottom-color: rgba(163, 180, 204, 0.95);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 3px rgba(11, 31, 58, 0.05),
+      0 8px 20px -6px rgba(11, 31, 58, 0.11);
+  }
+
+  .card-3d-hover {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-3d-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 4px 8px rgba(11, 31, 58, 0.07),
+      0 14px 28px -8px rgba(11, 31, 58, 0.15);
+  }
+
+  /* Kartu / Panel Hero Navy 3D */
+  .card-3d-navy {
+    background: linear-gradient(145deg, #163661 0%, #0B1F3A 58%, #061326 100%);
+    border: 1px solid rgba(223, 181, 91, 0.25);
+    border-bottom-color: rgba(4, 12, 24, 0.95);
+    box-shadow:
+      inset 0 1px 0 rgba(227, 184, 87, 0.28),
+      inset 0 -2px 0 rgba(4, 11, 22, 0.55),
+      0 12px 28px -8px rgba(6, 19, 38, 0.42),
+      0 3px 8px rgba(6, 19, 38, 0.22);
+  }
+
+  /* Tombol 3D Emas Taktil */
+  .btn-3d-gold {
+    background: linear-gradient(180deg, #E8C168 0%, #C89B3C 100%);
+    border: 1px solid #B5882B;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 232, 0.65),
+      0 3px 0 #8E6919,
+      0 6px 14px -3px rgba(158, 118, 33, 0.35);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  }
+
+  .btn-3d-gold:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 232, 0.75),
+      0 4px 0 #8E6919,
+      0 9px 18px -4px rgba(158, 118, 33, 0.42);
+  }
+
+  .btn-3d-gold:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 2px rgba(110, 80, 14, 0.35),
+      0 1px 0 #8E6919,
+      0 2px 5px rgba(158, 118, 33, 0.25);
+  }
+
+  /* Tombol 3D Navy Taktil */
+  .btn-3d-navy {
+    background: linear-gradient(180deg, #173864 0%, #0B1F3A 100%);
+    border: 1px solid #08172B;
+    box-shadow:
+      inset 0 1px 0 rgba(164, 196, 238, 0.24),
+      0 3px 0 #050F1E,
+      0 6px 14px -3px rgba(11, 31, 58, 0.32);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  }
+
+  .btn-3d-navy:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(164, 196, 238, 0.3),
+      0 4px 0 #050F1E,
+      0 8px 18px -4px rgba(11, 31, 58, 0.38);
+  }
+
+  .btn-3d-navy:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 3px rgba(3, 10, 20, 0.45),
+      0 1px 0 #050F1E,
+      0 2px 5px rgba(11, 31, 58, 0.22);
+  }
+
+  /* Tombol 3D Sekunder Putih */
+  .btn-3d-secondary {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3F6FA 100%);
+    border: 1px solid #CBD5E1;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 0 #CBD5E1,
+      0 4px 10px -3px rgba(11, 31, 58, 0.08);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+  }
+
+  .btn-3d-secondary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 3px 0 #BAC7D8,
+      0 6px 14px -3px rgba(11, 31, 58, 0.12);
+  }
+
+  .btn-3d-secondary:active:not(:disabled) {
+    transform: translateY(1.5px);
+    box-shadow:
+      inset 0 1px 2px rgba(11, 31, 58, 0.08),
+      0 1px 0 #CBD5E1;
+  }
+
+  /* Tombol 3D Aksi Status (Merah / Amber / Hijau Hutan) */
+  .btn-3d-danger {
+    background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+    border: 1px solid #991B1B;
+    box-shadow:
+      inset 0 1px 0 rgba(254, 226, 226, 0.35),
+      0 3px 0 #7F1D1D,
+      0 6px 14px -3px rgba(185, 28, 28, 0.3);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  }
+
+  .btn-3d-danger:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-3d-danger:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 #7F1D1D;
+  }
+
+  .btn-3d-amber {
+    background: linear-gradient(180deg, #D97706 0%, #B45309 100%);
+    border: 1px solid #92400E;
+    box-shadow:
+      inset 0 1px 0 rgba(254, 243, 199, 0.35),
+      0 3px 0 #78350F,
+      0 6px 14px -3px rgba(180, 83, 9, 0.3);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  }
+
+  .btn-3d-amber:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-3d-amber:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 #78350F;
+  }
+
+  .btn-3d-emerald {
+    background: linear-gradient(180deg, #1E6E4B 0%, #165B3F 100%);
+    border: 1px solid #10452F;
+    box-shadow:
+      inset 0 1px 0 rgba(209, 250, 229, 0.3),
+      0 3px 0 #0B3322,
+      0 6px 14px -3px rgba(22, 91, 63, 0.3);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+  }
+
+  .btn-3d-emerald:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-3d-emerald:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 #0B3322;
+  }
+
+  /* Input & Select Cekung 3D */
+  .input-3d {
+    background-color: #F7F9FC;
+    border: 1px solid #CBD5E1;
+    box-shadow: inset 0 2px 4px rgba(11, 31, 58, 0.06);
+    transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  }
+
+  .input-3d:focus {
+    background-color: #FFFFFF;
+    border-color: #C89B3C;
+    box-shadow:
+      inset 0 1px 2px rgba(11, 31, 58, 0.04),
+      0 0 0 3px rgba(200, 155, 60, 0.22);
+    outline: none;
+  }
+
+  /* Track Segmented Control Cekung 3D */
+  .track-3d {
+    background: linear-gradient(180deg, #E3E9F2 0%, #ECF1F7 100%);
+    border: 1px solid rgba(186, 199, 218, 0.8);
+    box-shadow: inset 0 1px 3px rgba(11, 31, 58, 0.1);
+  }
+
+  /* Ikon & Avatar Timbul 3D */
+  .icon-3d {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 3px 6px -2px rgba(11, 31, 58, 0.16);
+  }
+
+  /* Navigasi Aktif 3D pada Sidebar */
+  .nav-3d-active {
+    background: linear-gradient(180deg, #E8C168 0%, #C89B3C 100%);
+    color: #0B1F3A;
+    font-weight: 700;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 232, 0.65),
+      0 3px 0 #8E6919,
+      0 6px 14px -3px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Modal Dialog 3D */
+  .modal-3d {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFD 100%);
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 24px 48px -12px rgba(6, 19, 38, 0.42),
+      0 8px 18px -6px rgba(6, 19, 38, 0.24);
+  }
+
+  .topbar-3d {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 2px 10px rgba(11, 31, 58, 0.06), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .bottombar-3d {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 -4px 16px rgba(11, 31, 58, 0.08);
+  }
+}
+
+/* ============================================================================
+   Mode Malam (Dark Mode) — Palet Navy Gelap & Emas dengan Dimensi 3D
+   ============================================================================ */
+html.dark {
+  background-color: #060E1C;
+  color-scheme: dark;
+}
+
+html.dark .surface-canvas {
+  background-color: #060E1C;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(200, 155, 60, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 14%, rgba(30, 91, 62, 0.1) 0%, transparent 38%),
+    linear-gradient(180deg, #071121 0%, #050C18 100%);
+  color: #E2E8F0;
+}
+
+html.dark .topbar-3d {
+  background-color: rgba(9, 22, 43, 0.94);
+  border-bottom-color: rgba(51, 79, 120, 0.55);
+  box-shadow: 0 4px 16px rgba(2, 6, 14, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.dark .bottombar-3d {
+  background-color: rgba(9, 22, 43, 0.95);
+  border-top-color: rgba(51, 79, 120, 0.55);
+  box-shadow: 0 -6px 20px rgba(2, 6, 14, 0.55);
+}
+
+html.dark .card-3d {
+  background: linear-gradient(180deg, #0F223D 0%, #0B192E 100%);
+  border-color: rgba(59, 89, 134, 0.45);
+  border-bottom-color: rgba(25, 43, 71, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 4px 10px rgba(2, 6, 14, 0.35),
+    0 12px 24px -8px rgba(2, 6, 14, 0.55);
+}
+
+html.dark .card-3d-hover:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 6px 14px rgba(2, 6, 14, 0.45),
+    0 16px 32px -8px rgba(2, 6, 14, 0.65);
+}
+
+html.dark .modal-3d {
+  background: linear-gradient(180deg, #112645 0%, #0B1A30 100%);
+  border-color: rgba(71, 104, 153, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -12px rgba(0, 0, 0, 0.72);
+}
+
+html.dark .btn-3d-secondary {
+  background: linear-gradient(180deg, #173054 0%, #102440 100%);
+  border-color: #2B4A77;
+  color: #E2E8F0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 #081324,
+    0 4px 10px -3px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .btn-3d-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1D3B66 0%, #142B4C 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 #081324,
+    0 6px 14px -3px rgba(0, 0, 0, 0.48);
+}
+
+html.dark .input-3d {
+  background-color: #081426;
+  border-color: #274168;
+  color: #F1F5F9;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .input-3d::placeholder {
+  color: #64748B;
+}
+
+html.dark .input-3d:focus {
+  background-color: #0B1B33;
+  border-color: #C89B3C;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(200, 155, 60, 0.25);
+}
+
+html.dark .track-3d {
+  background: linear-gradient(180deg, #071222 0%, #0B192E 100%);
+  border-color: rgba(48, 74, 114, 0.65);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .icon-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 8px -2px rgba(0, 0, 0, 0.45);
+}
+
+/* Override utilitas warna terang agar terbaca optimal di Mode Malam */
+html.dark .text-\[\#0B1F3A\] {
+  color: #F1F5F9;
+}
+
+html.dark .btn-3d-gold,
+html.dark .btn-3d-gold .text-\[\#0B1F3A\],
+html.dark .nav-3d-active,
+html.dark .nav-3d-active .text-\[\#0B1F3A\] {
+  color: #0B1F3A;
+}
+
+html.dark .text-slate-700 {
+  color: #CBD5E1;
+}
+
+html.dark .text-slate-600 {
+  color: #94A3B8;
+}
+
+html.dark .text-slate-500 {
+  color: #94A3B8;
+}
+
+html.dark .text-slate-400 {
+  color: #64748B;
+}
+
+html.dark .text-\[\#9E7621\],
+html.dark .text-\[\#96701D\] {
+  color: #E3B857;
+}
+
+html.dark .text-\[\#1E5B3E\] {
+  color: #4ADE80;
+}
+
+html.dark .bg-white {
+  background-color: #0E2039;
+}
+
+html.dark .bg-\[\#F4F6F9\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #122746;
+}
+
+html.dark .hover\:bg-\[\#F4F6F9\]\/60:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: rgba(30, 58, 99, 0.55);
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: rgba(56, 84, 125, 0.45);
+}
+
+html.dark .divide-slate-100 > :not(:last-child),
+html.dark .divide-slate-200 > :not(:last-child) {
+  border-color: rgba(56, 84, 125, 0.4);
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900 {
+  color: #6EE7B7;
+}
+
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FCD34D;
+}
+
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+html.dark .text-red-700,
+html.dark .text-red-800 {
+  color: #FCA5A5;
+}
+
+html.dark .border-red-200 {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+html.dark .text-blue-800 {
+  color: #93C5FD;
+}
+
+html.dark .bg-\[\#FAF3E1\] {
+  background-color: rgba(200, 155, 60, 0.16);
+}
+
+html.dark .from-\[\#FDF6E4\] {
+  --tw-gradient-from: rgba(200, 155, 60, 0.22);
+  --tw-gradient-to: rgba(200, 155, 60, 0.08);
+}
+
+html.dark .from-\[\#EBF0F7\] {
+  --tw-gradient-from: rgba(59, 130, 246, 0.2);
+  --tw-gradient-to: rgba(30, 58, 99, 0.25);
+}
+
+html.dark .from-emerald-50 {
+  --tw-gradient-from: rgba(16, 185, 129, 0.2);
+  --tw-gradient-to: rgba(16, 185, 129, 0.08);
+}
+
+html.dark .bottombar-3d .from-\[\#FBF5E4\] {
+  --tw-gradient-from: rgba(200, 155, 60, 0.26);
+  --tw-gradient-to: rgba(200, 155, 60, 0.12);
+}
+
+html.dark .bottombar-3d .text-\[\#96701D\] {
+  color: #F3D078;
+}
+
+/* Safe area support for Android WebView & notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

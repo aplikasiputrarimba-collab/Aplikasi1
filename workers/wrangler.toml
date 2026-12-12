@@ -1,0 +1,25 @@
+name = "generasi-putra-rimba-api"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+# Pengaturan Variabel Lingkungan Publik (JANGAN menaruh rahasia di sini)
+# Untuk Google Drive API & Backup Otomatis, tambahkan secret melalui Wrangler CLI:
+#   npx wrangler secret put GOOGLE_CLIENT_ID
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET
+#   npx wrangler secret put GOOGLE_REFRESH_TOKEN
+[vars]
+# Ganti dengan URL Cloudflare Pages Anda setelah deploy, dipisahkan koma bila lebih dari satu
+ALLOWED_ORIGINS = "https://generasi-putra-rimba.pages.dev"
+
+# Konfigurasi Database Cloudflare D1
+# Jalankan: npx wrangler d1 create generasi_putra_rimba_db
+# Lalu tempelkan database_id hasil perintah tersebut di bawah ini:
+[[d1_databases]]
+binding = "DB"
+database_name = "generasi_putra_rimba_db"
+database_id = "GANTI_DENGAN_DATABASE_ID_CLOUDFLARE_D1_ANDA"
+migrations_dir = "migrations"
+
+# Jadwal Backup Otomatis Setiap 24 Jam (Pukul 17:00 UTC / 00:00 WIB)
+[triggers]
+crons = ["0 17 * * *"]
